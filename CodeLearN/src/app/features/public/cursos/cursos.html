@@ -1,0 +1,40 @@
+<main class="pt-32 pb-20 px-6 bg-gray-50 min-h-screen">
+  <div class="max-w-7xl mx-auto">
+    
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <h1 class="text-4xl font-bold text-carbon mb-4">Catálogo Completo</h1>
+        <p class="text-gray-600 max-w-2xl text-lg">
+          Domina las tecnologías más demandadas con nuestros cursos prácticos.
+        </p>
+      </div>
+
+      <div class="w-full md:w-80">
+        <app-search-box 
+        #miBuscador
+          mode="page" 
+          placeholder="Filtrar cursos..." 
+          (searchEvent)="filtrarCursos($event)">
+        </app-search-box>
+      </div>
+    </div>
+
+    @if (allCourses.length > 0) {
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    @for (item of filteredCourses; track item.id) {
+      <app-course-card [course]="item"></app-course-card>
+    } @empty {
+      <div class="col-span-full py-20 text-center bg-white rounded-2xl border-2 border-dashed border-gray-200">
+        <p class="text-gray-400 text-xl font-medium">No hay cursos que coincidan con tu búsqueda.</p>
+        <button (click)="resetearFiltro(miBuscador)" class="mt-4 text-cobalto font-bold hover:underline">
+          Ver todos los cursos
+        </button>
+      </div>
+    }
+  </div>
+} @else {
+  <p>Cargando catálogo...</p>
+}
+
+  </div>
+</main>

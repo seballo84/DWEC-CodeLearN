@@ -1,0 +1,64 @@
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr
+          class="bg-gray-50/50 border-b border-gray-100 text-gray-400 text-xs uppercase tracking-widest"
+        >
+          <th class="px-6 py-4 font-black">Curso</th>
+          <th class="px-6 py-4 font-black">Categoría</th>
+          <th class="px-6 py-4 font-black">Precio</th>
+          <th class="px-6 py-4 font-black text-right">Acciones</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-50">
+        @for (curso of deletedCourses; track curso.id) {
+          <tr class="hover:bg-gray-50/30 transition-colors group">
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-3">
+                <a [routerLink]="['/curso', curso.id]" [queryParams]="{ origen: 'papelera' }" target="_blank" class="flex items-center gap-3 cursor-pointer group/item">
+                <img [src]="curso.image" class="w-10 h-10 rounded-lg object-cover shadow-sm" />
+                <span class="font-bold text-carbon">{{ curso.title }}</span>
+              </a>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-500">
+              <span class="px-3 py-1 bg-cobalto/5 text-cobalto rounded-full font-medium">
+                {{ curso.category }}
+              </span>
+            </td>
+            <td class="px-6 py-4 font-black text-carbon">{{ curso.price }}€</td>
+            <td class="px-6 py-4 text-right">
+              <div class="flex justify-end gap-3 text-sm font-bold">
+                <a
+                  [routerLink]="['/curso', curso.id]"
+                  target="_blank"
+                  class="text-gray-400 hover:text-cobalto transition-colors"
+                  >Leer</a
+                >
+
+               <button
+                  (click)="restaurarCurso(curso)"
+                  class="text-gray-400 hover:text-esmeralda transition-colors cursor-pointer"
+                >
+                  Restaurar
+                </button>
+
+                <button
+                  (click)="borrarDefinitivo(curso)"
+                  class="text-gray-400 hover:text-red-500 transition-colors cursor-pointer"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="px-6 py-12 text-center text-gray-400">
+              No se han encontrado cursos en la papelera.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>

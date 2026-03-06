@@ -1,0 +1,59 @@
+<div class="max-w-3xl mx-auto p-8 bg-white rounded-2xl shadow-sm border border-gray-100 mt-10">
+  
+  <h2 class="text-2xl font-black text-carbon mb-6">
+    {{ modoEdicion ? 'Editar Curso' : 'Nuevo Curso' }}
+  </h2>
+
+  <div class="space-y-6">
+    <div>
+      <label class="block text-sm font-bold text-gray-400 uppercase mb-2">Título del Curso</label>
+      <input [(ngModel)]="nuevoCurso.title" type="text" class="w-full p-3 rounded-xl border border-gray-200 focus:border-esmeralda outline-none">
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <label class="block text-sm font-bold text-gray-400 uppercase mb-2">Categoría</label>
+        <input [(ngModel)]="nuevoCurso.category" type="text" placeholder="Ej: Web Design" class="w-full p-3 rounded-xl border border-gray-200 focus:border-esmeralda outline-none">
+      </div>
+      <div>
+        <label class="block text-sm font-bold text-gray-400 uppercase mb-2">Nivel</label>
+        <select [(ngModel)]="nuevoCurso.level" class="w-full p-3 rounded-xl border border-gray-200 focus:border-esmeralda outline-none">
+          <option value="Principiante">Principiante</option>
+          <option value="Intermedio">Intermedio</option>
+          <option value="Avanzado">Avanzado</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <label class="block text-sm font-bold text-gray-400 uppercase mb-2">Precio (€)</label>
+        <input [(ngModel)]="nuevoCurso.price" type="number" class="w-full p-3 rounded-xl border border-gray-200 focus:border-esmeralda outline-none">
+      </div>
+      <div>
+        <label class="block text-sm font-bold text-gray-400 uppercase mb-2">ID Video Preview (YouTube)</label>
+        <input [(ngModel)]="nuevoCurso.videoPreviewId" type="text" placeholder="Ej: dQw4w9WgXcQ" class="w-full p-3 rounded-xl border border-gray-200 focus:border-esmeralda outline-none">
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-bold text-gray-400 uppercase mb-2">Descripción Completa</label>
+      <textarea [(ngModel)]="nuevoCurso.description" rows="4" class="w-full p-3 rounded-xl border border-gray-200 focus:border-esmeralda outline-none"></textarea>
+    </div>
+
+    <div>
+      <label class="block text-sm font-bold text-gray-400 uppercase mb-2">URL de la Imagen (Por defecto)</label>
+      <input [(ngModel)]="nuevoCurso.image" type="text" readonly class="w-full p-3 rounded-xl border border-gray-100 bg-gray-50 text-gray-500 outline-none cursor-not-allowed">
+    </div>
+
+    <div class="flex gap-4 pt-4">
+      <button (click)="guardarCurso()" class="flex-1 bg-esmeralda text-white py-3 rounded-xl font-bold hover:bg-opacity-90 transition-all shadow-md cursor-pointer">
+       
+        {{ modoEdicion ? 'Guardar Cambios' : 'Guardar y Publicar' }}
+      </button>
+      <button routerLink="/admin/cursos" class="px-6 py-3 text-gray-400 font-bold hover:text-carbon transition-all cursor-pointer">
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>

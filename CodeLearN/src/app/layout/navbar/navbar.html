@@ -1,0 +1,77 @@
+<nav class="flex items-center justify-between px-8 py-4 bg-white shadow-sm fixed top-0 w-full z-100">
+  <div class="flex items-center shrink-0">
+    <a routerLink="/" class="cursor-pointer transition-opacity hover:opacity-80">
+      <img src="images/logo.svg" alt="CodeLearN" class="h-9 w-auto" />
+    </a>
+  </div>
+
+  <div class="hidden md:block flex-1 max-w-md mx-10 relative">
+    <app-search-box 
+      #navBusca
+      mode="navbar" 
+      placeholder="¿Qué quieres aprender hoy?" 
+      (searchEvent)="procesarBusqueda($event)">
+    </app-search-box>
+
+    @if (sugerencias.length > 0) {
+      <div class="absolute top-full left-0 right-0 mt-2 bg-white shadow-2xl rounded-2xl border border-gray-100 overflow-hidden z-110 animate-in fade-in slide-in-from-top-2 duration-200">
+        <ul class="divide-y divide-gray-50">
+          @for (curso of sugerencias; track curso.id) {
+            <li>
+              <button 
+                (click)="irAlDetalle(curso.id, navBusca)"
+                class="w-full px-4 py-3 flex items-center gap-4 hover:bg-gray-50 transition-colors text-left group">
+                <img [src]="curso.image" class="w-12 h-12 rounded-lg object-cover shadow-sm">
+                
+                <div class="flex-1">
+                  <p class="text-sm font-bold text-carbon group-hover:text-cobalto transition-colors line-clamp-1">
+                    {{ curso.title }}
+                  </p>
+                  <p class="text-xs text-gray-400 capitalize">{{ curso.category }}</p>
+                </div>
+
+                <svg class="w-4 h-4 text-gray-300 group-hover:text-cobalto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+
+  <div class="flex items-center gap-4 shrink-0">
+    
+    
+    @if (usuarioActual) {
+      
+     
+      <span class="text-sm font-bold text-carbon hidden md:block">
+        Hola, <span class="text-cobalto">{{ usuarioActual.nombre }}</span>
+      </span>
+
+      
+      <button (click)="cerrarSesion()" class="text-sm font-bold text-gray-400 hover:text-red-500 transition-colors">
+        Cerrar Sesión
+      </button>
+
+   
+    } @else {
+      
+      <a routerLink="/registro" 
+         class="hidden sm:block border-2 border-gray-100 text-gray-500 px-5 py-2 rounded-lg hover:bg-gray-50 transition-all cursor-pointer font-bold">
+         Registro
+      </a>
+
+      <a routerLink="/login"
+         class="bg-cobalto text-white px-5 py-2 rounded-lg font-bold hover:bg-opacity-90 transition-all shadow-md cursor-pointer">
+         Login
+      </a>
+      
+    }
+
+  </div>
+</nav>
+
+<div class="h-20"></div>

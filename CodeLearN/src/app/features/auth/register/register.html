@@ -1,0 +1,113 @@
+<div class="min-h-[calc(100vh-76px)] bg-gray-50 flex items-center justify-center p-4">
+  
+  <div class="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 relative">
+    
+    <button 
+      type="button"
+      (click)="cerrarYVolver()" 
+      class="absolute top-4 right-4 text-gray-400 hover:text-carbon text-2xl transition-colors"
+    >
+      &times;
+    </button>
+
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-extrabold tracking-tighter text-carbon">
+        Únete a <span class="text-cobalto">C</span>ode<span class="text-esmeralda">L</span>ear<span
+          class="text-cobalto"
+          >N</span
+        >
+      </h2>
+      <p class="text-gray-500 mt-2">Empieza tu camino como desarrollador hoy mismo</p>
+    </div>
+
+    <button
+      type="button"
+      class="w-full flex items-center justify-center gap-3 bg-white border border-gray-300 text-gray-700 py-2.5 rounded-lg hover:bg-gray-50 transition-all mb-6 font-medium text-sm"
+    >
+      <img src="https://www.svgrepo.com/show/355037/google.svg" class="w-5 h-5" alt="Google" />
+      Registrarse con Google
+    </button>
+
+    <div class="relative mb-6">
+      <div class="absolute inset-0 flex items-center">
+        <div class="w-full border-t border-gray-200"></div>
+      </div>
+      <div class="relative flex justify-center text-sm">
+        <span class="px-2 bg-white text-gray-400">o con tu email</span>
+      </div>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="enviarDatos()" class="space-y-4">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-carbon mb-1">Nombre</label>
+          <input
+            type="text"
+            formControlName="nombre"
+            placeholder="Ej: Sergio"
+            class="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:ring-2 focus:ring-esmeralda outline-none transition-all"
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-carbon mb-1">Apellidos</label>
+          <input
+            type="text"
+            formControlName="apellidos"
+            placeholder="García..."
+            class="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:ring-2 focus:ring-esmeralda outline-none transition-all"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-carbon mb-1">Correo electrónico</label>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="correo@ejemplo.com"
+          class="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:ring-2 focus:ring-esmeralda outline-none transition-all"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-carbon mb-1">Contraseña</label>
+        <input
+          type="password"
+          formControlName="password"
+          autocomplete="new-password"
+          placeholder="Mín. 8 caracteres"
+          class="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:ring-2 focus:ring-esmeralda outline-none transition-all"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-carbon mb-1">Repetir contraseña</label>
+        <input
+          type="password"
+          formControlName="confirmPassword"
+          autocomplete="new-password"
+          placeholder="••••••••"
+          class="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:ring-2 focus:ring-esmeralda outline-none transition-all"
+        />
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="registerForm.invalid"
+        class="w-full bg-cobalto text-white font-bold py-3 mt-2 rounded-lg hover:bg-opacity-90 disabled:bg-gray-300 disabled:cursor-not-allowed transition-all shadow-lg shadow-blue-100"
+      >
+        Crear cuenta gratis
+      </button>
+    </form>
+
+    <div class="mt-8 text-center text-sm text-gray-600 border-t border-gray-100 pt-6">
+      ¿Ya eres parte de la comunidad?
+      <a
+        routerLink="/login" 
+        class="text-esmeralda font-bold hover:underline cursor-pointer"
+      >
+        Inicia sesión
+      </a>
+    </div>
+  </div>
+</div>

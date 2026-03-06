@@ -1,0 +1,14 @@
+<svg width="180" height="50" viewBox="0 0 180 50" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .logo-text { 
+      font-family: sans-serif; 
+      font-weight: 800; 
+      font-size: 32px; 
+      letter-spacing: -1.5px; 
+    }
+  </style>
+
+  <text y="35" class="logo-text">
+    <tspan fill="#0047AB">C</tspan><tspan fill="#36454F">ode</tspan><tspan fill="#50C878">L</tspan><tspan fill="#36454F">ear</tspan><tspan fill="#0047AB">N</tspan>
+  </text>
+</svg>

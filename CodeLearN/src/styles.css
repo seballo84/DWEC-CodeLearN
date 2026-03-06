@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+
+@theme {
+  --color-cobalto: #0047AB;
+  --color-esmeralda: #50C878;
+  --color-carbon: #36454F;
+}
+
+.page-container {
+    @apply min-h-[calc(100vh-350px)]; /* Ajusta el 350px según la suma de altura de tu Navbar + Footer */
+}

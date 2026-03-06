@@ -1,0 +1,80 @@
+<main class="page-container bg-white pt-32 pb-16 px-6">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
+    
+    <div>
+      <h1 class="text-4xl font-bold text-carbon mb-6">Hablemos de tu <span class="text-cobalto">futuro</span></h1>
+      <p class="text-gray-600 mb-8 text-lg">
+        ¿Tienes dudas sobre qué ruta de aprendizaje elegir? Nuestro equipo de expertos te asesorará para que encuentres el curso que mejor se adapte a tus metas.
+      </p>
+
+      <div class="space-y-6">
+        <div class="flex items-start gap-4">
+          <div class="bg-cobalto/10 p-3 rounded-lg text-cobalto">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7 8.9a2.2 2.2 0 003.3 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-carbon">Email directo</h3>
+            <p class="text-gray-500">seballo84@msn.com</p>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-4">
+          <div class="bg-esmeralda/10 p-3 rounded-lg text-esmeralda">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-carbon">Ubicación</h3>
+            <p class="text-gray-500">AV. Al Vedat 40, Torrent (Valencia)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm">
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-4">
+        
+        <div>
+          <label class="block text-sm font-semibold text-carbon mb-1">Nombre completo</label>
+          <input type="text" formControlName="nombre" 
+                 class="w-full p-3 rounded-lg border border-gray-200 focus:border-cobalto outline-none transition-all"
+                 placeholder="Tu nombre">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-carbon mb-1">Email</label>
+          <input type="email" formControlName="email"
+                 class="w-full p-3 rounded-lg border border-gray-200 focus:border-cobalto outline-none transition-all"
+                 placeholder="tu@email.com">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-carbon mb-1">Asunto</label>
+          <select formControlName="asunto" class="w-full p-3 rounded-lg border border-gray-200 focus:border-cobalto outline-none transition-all bg-white">
+            <option value="">Selecciona una opción</option>
+            <option value="info">Información sobre cursos</option>
+            <option value="soporte">Soporte técnico</option>
+            <option value="empresa">Formación para empresas</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-carbon mb-1">Mensaje</label>
+          <textarea formControlName="mensaje" rows="4"
+                    class="w-full p-3 rounded-lg border border-gray-200 focus:border-cobalto outline-none transition-all"
+                    placeholder="¿En qué podemos ayudarte?"></textarea>
+        </div>
+
+        <button type="submit" [disabled]="contactForm.invalid"
+                class="w-full bg-cobalto text-white py-4 rounded-lg font-bold hover:bg-opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+          Enviar mensaje
+        </button>
+      </form>
+    </div>
+
+  </div>
+</main>

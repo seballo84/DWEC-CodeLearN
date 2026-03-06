@@ -1,0 +1,19 @@
+<section class="bg-white py-20 px-8 max-w-7xl mx-auto">
+  <div class="flex justify-between items-end mb-12">
+    <div>
+      <h2 class="text-3xl font-bold text-carbon tracking-tight">Cursos más valorados</h2>
+      <p class="text-gray-500 mt-2">Los favoritos de nuestra comunidad de alumnos.</p>
+    </div>
+    <a routerLink="/cursos" class="text-esmeralda font-bold hover:underline">Ver todos los cursos &rarr;</a>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    @for (curso of mejorValorados; track curso.id) {
+   <app-course-card [course]="curso"> </app-course-card>
+    } @empty {
+      <div class="col-span-full h-64 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200 flex items-center justify-center text-gray-400">
+        Buscando los mejores cursos...
+      </div>
+    }
+  </div>
+</section>

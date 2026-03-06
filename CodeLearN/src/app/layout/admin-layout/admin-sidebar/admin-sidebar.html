@@ -1,0 +1,57 @@
+<aside class="flex flex-col w-64 h-full bg-white border-r border-gray-100 shadow-sm">
+  
+  <div class="px-8 py-8 flex items-center shrink-0">
+    <a routerLink="/" class="cursor-pointer transition-opacity hover:opacity-80">
+      <img src="images/logo.svg" alt="CodeLearN" class="h-9 w-auto" />
+    </a>
+  </div>
+
+  <nav class="flex-1 px-4 space-y-1 overflow-y-auto mt-2">
+    
+<p class="px-4 text-sm font-bold text-gray-400 tracking-[1px] mb-4">Panel de Control</p> 
+
+
+    <a routerLink="/admin/dashboard" 
+       routerLinkActive="bg-gray-100 !text-cobalto border-l-4 border-esmeralda" 
+       class="block px-4 py-3 text-carbon font-bold rounded-lg hover:bg-gray-50 transition-all">
+      Dashboard
+    </a>
+
+    <a routerLink="/admin/cursos" 
+       routerLinkActive="bg-gray-100 !text-cobalto border-l-4 border-esmeralda"
+       class="block px-4 py-3 text-carbon font-bold rounded-lg hover:bg-gray-50 transition-all">
+      Gestión de Cursos
+    </a>
+
+    <a routerLink="/admin/usuarios" 
+       routerLinkActive="bg-gray-100 !text-cobalto border-l-4 border-esmeralda"
+       class="block px-4 py-3 text-carbon font-bold rounded-lg hover:bg-gray-50 transition-all">
+      Usuarios
+    </a>
+
+    <a routerLink="/admin/calendario" 
+       routerLinkActive="bg-gray-100 !text-cobalto border-l-4 border-esmeralda"
+       class="block px-4 py-3 text-carbon font-bold rounded-lg hover:bg-gray-50 transition-all">
+      Calendario
+    </a>
+
+    <a routerLink="/admin/papelera" 
+       routerLinkActive="bg-gray-100 !text-cobalto border-l-4 border-esmeralda"
+       class="block px-4 py-3 text-carbon font-bold rounded-lg hover:bg-gray-50 transition-all">
+      Papelera
+    </a>
+
+  </nav>
+
+  <div class="p-4 border-t border-gray-50 bg-gray-50/50">
+    <div class="flex items-center p-2">
+      <div class="w-8 h-8 rounded-lg bg-carbon flex items-center justify-center text-white text-xs font-black">
+        S
+      </div>
+      <div class="ml-3">
+        <p class="text-xs font-black text-carbon">Sergio Admin</p>
+        <p class="text-[9px] text-gray-400 uppercase">Administrador</p>
+      </div>
+    </div>
+  </div>
+</aside>

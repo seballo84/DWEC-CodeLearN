@@ -1,0 +1,93 @@
+@if (course) {
+  <div class="min-h-screen bg-gray-50">
+    <header class="bg-carbon text-white py-12">
+      <div class="container mx-auto px-6">
+        <span class="bg-cobalto text-xs font-bold px-3 py-1 rounded-full uppercase">
+          {{ course.category }}
+        </span>
+        <h1 class="text-4xl font-bold mt-4">{{ course.title }}</h1>
+        <p class="text-xl text-gray-400 mt-4 max-w-2xl">{{ course.description }}</p>
+
+        <div class="flex items-center mt-6 gap-4">
+          <span class="text-esmeralda font-bold text-2xl">{{
+            course.price | currency: 'EUR' : 'symbol'
+          }}</span>
+          <a
+            routerLink="/registro"
+            class="bg-esmeralda text-white px-8 py-3 rounded-lg font-bold hover:scale-105 transition-transform"
+          >
+            Inscribirme ahora
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-2">
+        <h2 class="text-2xl font-bold mb-6 text-carbon">Contenido del Curso</h2>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+          @for (clase of lecciones; track clase.id) {
+            <div
+              class="flex items-center p-4 hover:bg-gray-50 transition-colors border-b last:border-0 border-gray-100"
+            >
+              <div
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-50 text-cobalto mr-4"
+              >
+                @if (clase.type === 'video') {
+                  <span>▶️</span>
+                } @else {
+                  <span>📄</span>
+                }
+              </div>
+
+              <div class="flex-grow">
+                <h3 class="font-medium text-gray-800">{{ clase.title }}</h3>
+                <p class="text-xs text-gray-400">Tipo: {{ clase.type }}</p>
+              </div>
+
+              <div class="text-sm text-gray-400 font-mono">
+                {{ clase.duration }}
+              </div>
+            </div>
+          } @empty {
+            <p class="p-8 text-center text-gray-500 italic">
+              No hay lecciones disponibles para este curso.
+            </p>
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-1 space-y-6">
+        <div class="h-8 mb-6 flex items-end">
+          <h2 class="text-xl font-bold text-carbon">Conoce a tu instructor</h2>
+        </div>
+
+        @if (course.videoPreviewId) {
+          <div
+            class="aspect-video w-full rounded-2xl overflow-hidden shadow-2xl border border-gray-100"
+          >
+            <iframe [src]="videoSeguro" class="w-full h-full" frameborder="0" allowfullscreen>
+            </iframe>
+          </div>
+        }
+
+        <div class="bg-carbon text-white p-6 rounded-xl shadow-lg sticky top-6">
+          <h3 class="text-xl font-bold mb-4">¿Listo para empezar?</h3>
+          <p class="text-gray-400 text-sm mb-6">
+            Acceso de por vida a {{ lecciones.length }} lecciones y actualizaciones.
+          </p>
+          <button
+            class="w-full bg-esmeralda hover:bg-green-600 text-white font-bold py-3 rounded-lg transition-colors"
+          >
+            Comprar ahora
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+} @else {
+  <div class="container mx-auto p-20 text-center">
+    <p class="text-xl text-gray-500">Buscando el curso...</p>
+  </div>
+}
